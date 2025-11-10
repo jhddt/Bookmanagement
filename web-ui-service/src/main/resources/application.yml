@@ -1,0 +1,21 @@
+server:
+  port: 8006
+
+spring:
+  application:
+    name: web-ui-service
+  web:
+    resources:
+      static-locations: classpath:/static/
+      add-mappings: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:1111/eureka/,http://localhost:2222/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${server.port}
+

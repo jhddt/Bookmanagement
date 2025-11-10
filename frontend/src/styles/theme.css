@@ -1,0 +1,161 @@
+/* 主题配置文件 */
+.ant-layout-sider {
+  background: var(--bg-sidebar) !important;
+  box-shadow: var(--shadow-xl) !important;
+}
+
+.ant-menu-dark {
+  background: transparent !important;
+}
+
+.ant-menu-dark .ant-menu-item-selected {
+  background: rgba(99, 102, 241, 0.2) !important;
+  border-left: 3px solid var(--primary-color);
+}
+
+.ant-menu-dark .ant-menu-item:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* 统计卡片样式 */
+.stat-card {
+  background: var(--bg-primary);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradient-primary);
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+}
+
+.stat-card.user-card::before {
+  background: var(--gradient-primary);
+}
+
+.stat-card.book-card::before {
+  background: var(--gradient-secondary);
+}
+
+.stat-card.borrow-card::before {
+  background: var(--gradient-success);
+}
+
+/* 页面标题样式 */
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 操作按钮组 */
+.action-buttons {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+/* 搜索框美化 */
+.search-input {
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+/* 标签美化 */
+.ant-tag {
+  border-radius: var(--radius-md) !important;
+  padding: 4px 12px !important;
+  font-weight: 500 !important;
+  border: none !important;
+}
+
+/* 模态框美化 */
+.ant-modal-content {
+  border-radius: var(--radius-xl) !important;
+  overflow: hidden;
+  box-shadow: var(--shadow-2xl) !important;
+}
+
+.ant-modal-header {
+  background: transparent;
+  border: none;
+  padding: 24px 24px 16px 24px;
+}
+
+.ant-modal-title {
+  font-weight: 600;
+  font-size: 20px;
+}
+
+.ant-modal-body {
+  padding: 24px;
+}
+
+.ant-modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* 表格操作按钮 */
+.table-action-btn {
+  border-radius: var(--radius-md) !important;
+  transition: all var(--transition-fast) !important;
+}
+
+.table-action-btn:hover {
+  transform: scale(1.05);
+}
+
+/* 加载动画 */
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+/* 空状态美化 */
+.ant-empty {
+  padding: 40px 20px;
+}
+
+.ant-empty-description {
+  color: var(--text-secondary);
+}
+
+/* Header布局优化 */
+.ant-layout-header {
+  overflow: hidden !important;
+}
+
+/* 用户名显示优化 */
+.user-info-container {
+  max-width: 200px;
+  min-width: 0;
+}
+
+.user-name-text {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+

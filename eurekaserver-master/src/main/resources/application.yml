@@ -1,0 +1,25 @@
+server:
+  port: 1111
+
+spring:
+  application:
+    name: eurekaserver-master
+
+eureka:
+  instance:
+    hostname: localhost
+    prefer-ip-address: true
+  client:
+    # 不向自己注册
+    register-with-eureka: true
+    # 从slave节点获取注册信息
+    fetch-registry: true
+    service-url:
+      # 注册到slave节点
+      defaultZone: http://localhost:2222/eureka/
+  server:
+    # 关闭自我保护机制（开发环境）
+    enable-self-preservation: false
+    # 清理间隔（单位毫秒，默认是60*1000）
+    eviction-interval-timer-in-ms: 5000
+

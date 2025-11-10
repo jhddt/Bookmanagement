@@ -1,0 +1,44 @@
+server:
+  port: 8005
+
+spring:
+  application:
+    name: gateway-service
+  cloud:
+    gateway:
+      routes:
+        # API路由（优先级高于静态资源）
+        - id: user-service
+          uri: http://localhost:8001
+          predicates:
+            - Path=/api/users/**
+        - id: admin-service
+          uri: http://localhost:8002
+          predicates:
+            - Path=/api/admins/**
+        - id: book-service
+          uri: http://localhost:8003
+          predicates:
+            - Path=/api/books/**
+        - id: borrow-service
+          uri: http://localhost:8004
+          predicates:
+            - Path=/api/borrows/**
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:1111/eureka/,http://localhost:2222/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${server.port}
+
